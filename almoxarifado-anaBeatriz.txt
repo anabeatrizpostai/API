@@ -1,0 +1,36 @@
+from datetime import date
+from banco.conexao import conectar
+from solicitacoes.solicitacao import
+SolicitacaoCompra
+
+_COLUNAS = "SELECT numero,  unidade ,solicitante, supervisor, status FROM solicitacoes"
+
+def proximo_numero():
+     ano = str( date.today(). year )
+
+     with conectar() as conexao:
+       with conexao.cursor() as cursor :
+           "SELECT MAX (numero) FROM "
+    "solicitacao  "
+"WHERE numero LIKE %s", (ano + "-%",)
+
+ultimo = cursor.fetchone()[0]
+if ultimo is None:
+   sequencia = 1
+else:
+    
+ sequencia = int ultimo.split("-")
+ [1] + 1 
+
+ return __ano + "_" +
+str(sequencia).zfill(4)def _montar(cursor, linha):
+    cursor.execute("SELECT codigo, nome, quantidade FROM solicitacao_itens "
+
+                   "WHERE numero = %s ORDER BY ordem", (linha["numero"],))
+    itens = cursor.fetchall()
+
+    cursor.execute("SELECT status, quem, nota FROM solicitacao_historico "
+                   "WHERE numero = %s ORDER BY ordem", (linha["numero"],))
+
+    historico = cursor.fetchall()
+    return SolicitacaoCompra.do_banco(linha, itens, historico)
